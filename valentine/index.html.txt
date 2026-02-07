@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    max-width: 400px;
+    width: 90%;
+  }
+
+  h1 {
+    color: #e6005c;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #555;
+    font-size: 1rem;
+  }
+
+  .buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 120px;
+  }
+
+  button {
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  #yesBtn {
+    background: #ff0055;
+    color: white;
+  }
+
+  #noBtn {
+    background: white;
+    color: #ff0055;
+    border: 2px solid #ff0055;
+    position: absolute;
+    left: 160px;
+    top: 0;
+  }
+
+  .love {
+    font-size: 3rem;
+    margin-top: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Will You Be My Valentine? 💘</h1>
+  <p>I promise chocolates, laughs & endless care 😌</p>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO ❌</button>
+  </div>
+
+  <div class="love" id="loveMsg" style="display:none;">
+    🥰💞🎉
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const loveMsg = document.getElementById("loveMsg");
+
+  function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+  }
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+  noBtn.addEventListener("click", moveNoButton);
+
+  yesBtn.addEventListener("click", () => {
+    document.querySelector(".card").innerHTML = `
+      <h1>Yayyy! 💖</h1>
+      <p>You just made my day 🥹</p>
+      <div class="love">💘💘💘</div>
+    `;
+  });
+</script>
+
+</body>
+</html>
